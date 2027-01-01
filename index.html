@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="SmartDesk is a simple, modern customer support ticketing system for customers, support agents, and admins.">
+    <title>SmartDesk - Customer Support Made Simple</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232563eb'/%3E%3Cpath d='M16 7a7 7 0 0 0-7 7v4a3 3 0 0 0 3 3h1v-6h-2v-1a5 5 0 0 1 10 0v1h-2v6h1a3 3 0 0 0 3-3v-4a7 7 0 0 0-7-7zm0 16h3v2h-3a2 2 0 0 1-2-2h2z' fill='%23fff'/%3E%3C/svg%3E">
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap 5 & Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg sd-navbar sticky-top">
+        <div class="container">
+            <a class="sd-brand" href="index.html">
+                <span class="sd-brand-icon"><i class="bi bi-headset"></i></span>
+                <span>SmartDesk</span>
+            </a>
+
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-1">
+                    <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#features">Features</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#how-it-works">How It Works</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#roles">Roles</a></li>
+                </ul>
+
+                <div class="d-flex gap-2">
+                    <a href="login.html" class="btn btn-outline-secondary btn-sm px-3 py-2">Login</a>
+                    <a href="register.html" class="btn btn-primary btn-sm px-3 py-2">Get Started</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="container">
+                <div class="row align-items-center g-5">
+                    <div class="col-lg-6">
+                        <h1 class="hero-title mb-3">
+                            Customer support that stays organized and fast.
+                        </h1>
+                        <p class="hero-subtitle mb-4">
+                            Submit requests, assign agents, and resolve customer issues from one clean workspace built for customers, agents, and administrators.
+                        </p>
+
+                        <div class="d-flex flex-wrap gap-2 mb-4">
+                            <a href="register.html" class="btn btn-primary btn-lg px-4">
+                                Create Free Account <i class="bi bi-arrow-right ms-1"></i>
+                            </a>
+                            <a href="login.html" class="btn btn-outline-dark btn-lg px-4">
+                                Try Demo Login
+                            </a>
+                        </div>
+
+                        <div class="d-flex flex-wrap gap-4 text-muted small">
+                            <span><i class="bi bi-check-circle-fill text-success me-1"></i>3 Role Dashboards</span>
+                            <span><i class="bi bi-check-circle-fill text-success me-1"></i>Live Ticket Threads</span>
+                            <span><i class="bi bi-check-circle-fill text-success me-1"></i>Instant Status Tracking</span>
+                        </div>
+                    </div>
+
+                    <!-- Live Support Overview Card -->
+                    <div class="col-lg-6">
+                        <div class="sd-card p-4">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <div>
+                                    <h2 class="h6 fw-bold mb-0">Support Overview</h2>
+                                    <p class="small text-muted mb-0">Real-time snapshot from your workspace</p>
+                                </div>
+                                <span class="sd-badge badge-resolved">
+                                    <i class="bi bi-activity"></i> Live
+                                </span>
+                            </div>
+
+                            <div class="row g-3 mb-3">
+                                <div class="col-4">
+                                    <div class="p-3 rounded-3 bg-light border text-center">
+                                        <div class="h4 fw-bold text-primary mb-0" id="heroTotal">4</div>
+                                        <div class="small text-muted">Total</div>
+                                    </div>
+                                </div>
+                                <div class="col-4">
+                                    <div class="p-3 rounded-3 bg-light border text-center">
+                                        <div class="h4 fw-bold text-warning mb-0" id="heroOpen">2</div>
+                                        <div class="small text-muted">Active</div>
+                                    </div>
+                                </div>
+                                <div class="col-4">
+                                    <div class="p-3 rounded-3 bg-light border text-center">
+                                        <div class="h4 fw-bold text-success mb-0" id="heroResolved">1</div>
+                                        <div class="small text-muted">Resolved</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <div class="d-flex justify-content-between small mb-1">
+                                    <span class="fw-semibold">Resolution Progress</span>
+                                    <span class="text-muted fw-semibold" id="heroRate">25%</span>
+                                </div>
+                                <div class="progress" style="height: 8px;">
+                                    <div class="progress-bar bg-success" id="heroProgress" role="progressbar" style="width: 25%"></div>
+                                </div>
+                            </div>
+
+                            <div class="d-flex flex-column gap-2" id="heroRecentList">
+                                <div class="preview-ticket">
+                                    <div class="text-truncate">
+                                        <span class="ticket-id me-1">#101</span>
+                                        <span class="small fw-semibold">Unable to login after password reset</span>
+                                    </div>
+                                    <span class="sd-badge badge-high">High</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features -->
+        <section class="container py-5" id="features">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold mb-2">Everything your support team needs</h2>
+                <p class="text-muted mb-0">Simple tools that make ticketing effortless from day one.</p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="sd-card sd-card-hover p-4 h-100">
+                        <div class="icon-box mb-3"><i class="bi bi-ticket-perforated"></i></div>
+                        <h3 class="h5 fw-bold mb-2">Ticket Management</h3>
+                        <p class="text-muted mb-0">
+                            Create detailed tickets with categories, priorities, and optional attachments in seconds.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="sd-card sd-card-hover p-4 h-100">
+                        <div class="icon-box mb-3"><i class="bi bi-chat-left-text"></i></div>
+                        <h3 class="h5 fw-bold mb-2">Conversation Threads</h3>
+                        <p class="text-muted mb-0">
+                            Keep every customer and agent reply organized inside each ticket with clear timestamps.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="sd-card sd-card-hover p-4 h-100">
+                        <div class="icon-box mb-3"><i class="bi bi-bar-chart-line"></i></div>
+                        <h3 class="h5 fw-bold mb-2">Smart Tracking</h3>
+                        <p class="text-muted mb-0">
+                            Search, filter by status or priority, assign agents, and monitor live dashboard counts.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- How It Works -->
+        <section class="bg-white border-top border-bottom py-5" id="how-it-works">
+            <div class="container">
+                <div class="text-center mb-5">
+                    <h2 class="fw-bold mb-2">How SmartDesk works</h2>
+                    <p class="text-muted mb-0">Three clear steps from question to resolution.</p>
+                </div>
+
+                <div class="row g-4 text-center">
+                    <div class="col-md-4">
+                        <div class="step-number">1</div>
+                        <h3 class="h5 fw-bold">Submit a Ticket</h3>
+                        <p class="text-muted mb-0">Customers describe their issue, set priority, and submit it instantly.</p>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="step-number">2</div>
+                        <h3 class="h5 fw-bold">Assign an Agent</h3>
+                        <p class="text-muted mb-0">Admins review incoming requests and assign the right support agent.</p>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="step-number">3</div>
+                        <h3 class="h5 fw-bold">Reply &amp; Resolve</h3>
+                        <p class="text-muted mb-0">Agents respond directly in the thread and mark the ticket resolved.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Roles Preview -->
+        <section class="container py-5" id="roles">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold mb-2">Dedicated workspace for every role</h2>
+                <p class="text-muted mb-0">Sign in using the demo accounts on the login page to explore each dashboard.</p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="sd-card p-4 h-100 d-flex flex-column">
+                        <span class="sd-badge badge-open align-self-start mb-3"><i class="bi bi-person"></i> Customer</span>
+                        <h3 class="h5 fw-bold mb-2">Track your requests</h3>
+                        <p class="text-muted small mb-4">Raise new support tickets, filter your history, and reply directly to agents.</p>
+                        <a href="login.html" class="btn btn-soft btn-sm mt-auto align-self-start">Try Customer View</a>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="sd-card p-4 h-100 d-flex flex-column">
+                        <span class="sd-badge badge-progress align-self-start mb-3"><i class="bi bi-headset"></i> Support Agent</span>
+                        <h3 class="h5 fw-bold mb-2">Resolve assigned tickets</h3>
+                        <p class="text-muted small mb-4">View assigned issues, update statuses inline, and keep customers updated fast.</p>
+                        <a href="login.html" class="btn btn-soft btn-sm mt-auto align-self-start">Try Agent View</a>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="sd-card p-4 h-100 d-flex flex-column">
+                        <span class="sd-badge badge-resolved align-self-start mb-3"><i class="bi bi-shield-check"></i> Administrator</span>
+                        <h3 class="h5 fw-bold mb-2">Oversee everything</h3>
+                        <p class="text-muted small mb-4">Monitor all tickets, track agent workload, assign owners, and manage statuses.</p>
+                        <a href="login.html" class="btn btn-soft btn-sm mt-auto align-self-start">Try Admin View</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="sd-footer">
+        <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
+            <div>
+                <strong>SmartDesk</strong> &middot; Simple Customer Support System
+            </div>
+            <div class="small">
+                &copy; 2027 SmartDesk. Built with HTML, CSS, JavaScript &amp; Bootstrap.
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/data.js"></script>
+    <script>
+        // Populate hero overview card from LocalStorage tickets
+        const tickets = getTickets();
+        const total = tickets.length;
+        const resolved = tickets.filter(t => t.status === "Resolved").length;
+        const active = total - resolved;
+        const rate = total ? Math.round((resolved / total) * 100) : 0;
+
+        document.getElementById("heroTotal").textContent = total;
+        document.getElementById("heroOpen").textContent = active;
+        document.getElementById("heroResolved").textContent = resolved;
+        document.getElementById("heroRate").textContent = rate + "%";
+        document.getElementById("heroProgress").style.width = rate + "%";
+
+        const recentList = document.getElementById("heroRecentList");
+        if (tickets.length > 0) {
+            recentList.innerHTML = tickets.slice(0, 3).map(t => `
+                <div class="preview-ticket">
+                    <div class="text-truncate">
+                        <span class="ticket-id me-1">#${t.id}</span>
+                        <span class="small fw-semibold">${escapeHtml(t.subject)}</span>
+                    </div>
+                    ${getPriorityBadge(t.priority)}
+                </div>
+            `).join("");
+        }
+    </script>
+</body>
+</html>
